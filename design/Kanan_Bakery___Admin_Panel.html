@@ -1,0 +1,642 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanan Bakery — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c9c199f08230a25f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'chocolate-brown': '#552313',
+        'deep-cocoa': '#35150D',
+        'golden-yellow': '#FFB51B',
+        'warm-cream': '#FFF3DF',
+        'soft-pink': '#F5A6B5',
+        'caramel': '#C9823B',
+        'pastel-pink': '#FADADD',
+        'pastel-yellow': '#FFE8A3',
+        'pastel-mint': '#D8F3DC',
+        'pastel-lavender': '#E8DDFB',
+        'pastel-sky': '#D8ECFA',
+        'pastel-peach': '#FFE2C6',
+        'primary': '#552313',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBD0',
+        'on-primary-container': '#35150D',
+        'secondary': '#FFB51B',
+        'on-secondary': '#35150D',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#432C00',
+        'tertiary': '#F5A6B5',
+        'on-tertiary': '#35150D',
+        'tertiary-container': '#FFECEE',
+        'on-tertiary-container': '#531F2C',
+        'surface': '#FFF3DF',
+        'on-surface': '#35150D',
+        'surface-variant': '#FBEFDB',
+        'on-surface-variant': '#552313',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF8EE',
+        'surface-container': '#FBEFDB',
+        'surface-container-high': '#EDE1CE',
+        'outline': '#8B4E3B',
+        'outline-variant': '#E5D2BA',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Baloo 2"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary selection:text-on-secondary">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:justify-between w-64 shrink-0 min-h-screen bg-deep-cocoa text-on-primary p-5 border-r border-primary">
+      <div class="flex flex-col gap-8">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="bg-surface-container-lowest rounded-md p-1.5 shrink-0 shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZujX8yipMv4Qr_4AZPTpLdLqvlmTO0ZzEM7bqFVJDBVHLB8xIMz6KroHnrCTB0-47yIn3NekAdYU7qxiChMpNUE_Sr20xFQADwthCIGzfBSyh7Th3vwOGphiooVnTK5LW1-tP2Ih2DKqpZC7fm1tSWTby_64xSEFyyPlYEo0WbCukr6hIdzeP9DIQQa90oe7crNXZKBr1cbpVcQXFKpS_8i6gjYUItGtWEozDHJ0A6EBFgtDw_sb1iW1C" alt="Kanan Bakery logo" class="h-10 w-10 object-contain" data-stitch-original-src="5edb41a84dc24520===../../uploads/kanan-bakery-cheerful-mascot-logo-bd821b.webp">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary leading-tight">Kanan Bakery</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Admin Panel</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Admin navigation" class="flex flex-col gap-2">
+          <button type="button" data-tab="overview" aria-current="page" class="admin-tab w-full flex items-center gap-3 rounded-full bg-secondary text-on-secondary px-4 py-2.5 font-label text-label-lg shadow-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" data-tab="orders" class="admin-tab w-full flex items-center gap-3 rounded-full text-secondary-container hover:bg-primary hover:text-on-primary px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span>Live Orders</span>
+          </button>
+
+          <button type="button" data-tab="products" class="admin-tab w-full flex items-center gap-3 rounded-full text-secondary-container hover:bg-primary hover:text-on-primary px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bakery_dining</span>
+            <span>Menu &amp; Stock</span>
+          </button>
+
+          <button type="button" data-tab="cakes" class="admin-tab w-full flex items-center gap-3 rounded-full text-secondary-container hover:bg-primary hover:text-on-primary px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">cake</span>
+            <span>Custom Cakes</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Store Status -->
+      <div class="bg-primary rounded-lg p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Bharuch Store</span>
+          <span data-design-text-token="label-sm" class="rounded-full bg-secondary text-on-secondary px-2.5 py-0.5 font-label text-label-sm">Open</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-container">8:00 AM – 10:00 PM</p>
+        <a href="../kanan-bakery-homepage/KananBakeryHomepage.html" class="inline-flex items-center gap-1.5 font-label text-label-sm text-secondary hover:underline pt-1">
+          <span>View Storefront</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Admin Header -->
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-6 lg:px-8 py-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="mobile-sidebar-btn" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-full bg-surface-container text-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 id="page-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-md text-primary leading-tight">Bakery Overview</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Sample dashboard metrics &amp; orders for Kanan Bakery, Bharuch</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="hidden sm:block w-64">
+              <span class="sr-only text-on-surface bg-surface-container-lowest">Search orders or products</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-outline absolute left-3.5 pointer-events-none">search</span>
+                <input id="admin-search" type="search" placeholder="Search orders or items..." class="w-full rounded-full bg-surface-container-low border border-outline-variant pl-10 pr-4 py-2 text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-secondary/40">
+              </div>
+            </label>
+
+            <button type="button" id="open-add-product-btn" class="inline-flex items-center gap-1.5 rounded-full bg-secondary text-on-secondary px-4 py-2.5 font-label text-label-md shadow-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Add Product</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-24 flex flex-col gap-6">
+
+        <!-- KPI Summary Row -->
+        <section aria-label="Key bakery metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <article class="bg-pastel-yellow text-on-surface rounded-lg p-5 shadow-sm border border-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Today&#39;s Orders</span>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">shopping_bag</span>
+            </div>
+            <p data-design-text-token="display-lg" class="font-display text-headline-lg text-deep-cocoa tabular-nums">28</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">+6 compared to yesterday</span>
+          </article>
+
+          <article class="bg-pastel-mint text-on-surface rounded-lg p-5 shadow-sm border border-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Today&#39;s Revenue</span>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">payments</span>
+            </div>
+            <p data-design-text-token="display-lg" class="font-display text-headline-lg text-deep-cocoa tabular-nums">₹14,850</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sample placeholder total</span>
+          </article>
+
+          <article class="bg-pastel-pink text-on-surface rounded-lg p-5 shadow-sm border border-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Custom Cakes Due</span>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">cake</span>
+            </div>
+            <p data-design-text-token="display-lg" class="font-display text-headline-lg text-deep-cocoa tabular-nums">5</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2 pickups scheduled today</span>
+          </article>
+
+          <article class="bg-pastel-peach text-on-surface rounded-lg p-5 shadow-sm border border-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Low Stock Alerts</span>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">inventory_2</span>
+            </div>
+            <p data-design-text-token="display-lg" class="font-display text-headline-lg text-deep-cocoa tabular-nums">2</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Fresh Veg Puff, Red Velvet</span>
+          </article>
+        </section>
+
+        <!-- Main Grid: Orders Table + Custom Cakes & Stock -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- Live Orders Queue -->
+          <section id="orders-panel" aria-label="Live bakery orders" class="xl:col-span-8 bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Recent &amp; Active Orders</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Click status action to move an order forward</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-status-filter="All" class="status-filter rounded-full bg-deep-cocoa text-on-primary px-3.5 py-1.5 font-label text-label-sm">All</button>
+                <button type="button" data-status-filter="New" class="status-filter rounded-full bg-surface-container text-primary px-3.5 py-1.5 font-label text-label-sm">New</button>
+                <button type="button" data-status-filter="Baking" class="status-filter rounded-full bg-surface-container text-primary px-3.5 py-1.5 font-label text-label-sm">Baking</button>
+                <button type="button" data-status-filter="Ready" class="status-filter rounded-full bg-surface-container text-primary px-3.5 py-1.5 font-label text-label-sm">Ready</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant text-outline font-label text-label-sm">
+                    <th class="py-3 pr-4">Order ID</th>
+                    <th class="py-3 pr-4">Customer</th>
+                    <th class="py-3 pr-4">Items</th>
+                    <th class="py-3 pr-4">Total</th>
+                    <th class="py-3 pr-4">Status</th>
+                    <th class="py-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody" class="divide-y divide-outline-variant/60 text-body-sm">
+                  <tr data-order data-status="New" data-search="kb-1042 aarav shah chocolate truffle cake">
+                    <td class="py-3.5 pr-4 font-title text-title-md text-primary tabular-nums">#KB-1042</td>
+                    <td class="py-3.5 pr-4 font-label text-label-md text-on-surface">Aarav Shah</td>
+                    <td class="py-3.5 pr-4 text-on-surface-variant">Chocolate Truffle Cake (500g)</td>
+                    <td class="py-3.5 pr-4 font-title text-title-md text-deep-cocoa tabular-nums">₹549</td>
+                    <td class="py-3.5 pr-4">
+                      <span class="status-badge inline-flex rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-label-sm">New</span>
+                    </td>
+                    <td class="py-3.5 text-right">
+                      <button type="button" class="advance-order-btn rounded-full bg-secondary text-on-secondary px-3 py-1.5 font-label text-label-sm hover:bg-deep-cocoa hover:text-on-primary transition-colors">Start Baking</button>
+                    </td>
+                  </tr>
+
+                  <tr data-order data-status="Baking" data-search="kb-1041 priya patel veg puff butter cookies">
+                    <td class="py-3.5 pr-4 font-title text-title-md text-primary tabular-nums">#KB-1041</td>
+                    <td class="py-3.5 pr-4 font-label text-label-md text-on-surface">Priya Patel</td>
+                    <td class="py-3.5 pr-4 text-on-surface-variant">4x Fresh Veg Puff, Butter Cookies</td>
+                    <td class="py-3.5 pr-4 font-title text-title-md text-deep-cocoa tabular-nums">₹300</td>
+                    <td class="py-3.5 pr-4">
+                      <span class="status-badge inline-flex rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-sm">Baking</span>
+                    </td>
+                    <td class="py-3.5 text-right">
+                      <button type="button" class="advance-order-btn rounded-full bg-secondary text-on-secondary px-3 py-1.5 font-label text-label-sm hover:bg-deep-cocoa hover:text-on-primary transition-colors">Mark Ready</button>
+                    </td>
+                  </tr>
+
+                  <tr data-order data-status="Ready" data-search="kb-1040 neha mehta red velvet pastry cupcake">
+                    <td class="py-3.5 pr-4 font-title text-title-md text-primary tabular-nums">#KB-1040</td>
+                    <td class="py-3.5 pr-4 font-label text-label-md text-on-surface">Neha Mehta</td>
+                    <td class="py-3.5 pr-4 text-on-surface-variant">2x Red Velvet Pastry, 2x Cupcakes</td>
+                    <td class="py-3.5 pr-4 font-title text-title-md text-deep-cocoa tabular-nums">₹320</td>
+                    <td class="py-3.5 pr-4">
+                      <span class="status-badge inline-flex rounded-full bg-pastel-mint text-on-surface px-3 py-1 font-label text-label-sm">Ready</span>
+                    </td>
+                    <td class="py-3.5 text-right">
+                      <button type="button" class="advance-order-btn rounded-full bg-deep-cocoa text-on-primary px-3 py-1.5 font-label text-label-sm hover:bg-primary transition-colors">Complete</button>
+                    </td>
+                  </tr>
+
+                  <tr data-order data-status="Baking" data-search="kb-1039 rohan desai black forest cake">
+                    <td class="py-3.5 pr-4 font-title text-title-md text-primary tabular-nums">#KB-1039</td>
+                    <td class="py-3.5 pr-4 font-label text-label-md text-on-surface">Rohan Desai</td>
+                    <td class="py-3.5 pr-4 text-on-surface-variant">Black Forest Cake (1kg)</td>
+                    <td class="py-3.5 pr-4 font-title text-title-md text-deep-cocoa tabular-nums">₹950</td>
+                    <td class="py-3.5 pr-4">
+                      <span class="status-badge inline-flex rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-sm">Baking</span>
+                    </td>
+                    <td class="py-3.5 text-right">
+                      <button type="button" class="advance-order-btn rounded-full bg-secondary text-on-secondary px-3 py-1.5 font-label text-label-sm hover:bg-deep-cocoa hover:text-on-primary transition-colors">Mark Ready</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right Column: Custom Cake Requests & Stock Toggles -->
+          <div class="xl:col-span-4 flex flex-col gap-6">
+
+            <!-- Custom Cake Requests -->
+            <section id="cakes-panel" aria-label="Custom cake requests" class="bg-deep-cocoa text-on-primary rounded-xl p-5 shadow-md flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Custom Cake Enquiries</h2>
+                <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">cake</span>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <article class="bg-surface-container-lowest text-on-surface rounded-lg p-3.5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-primary">Ananya Joshi</span>
+                    <span class="rounded-full bg-pastel-pink text-on-surface px-2.5 py-0.5 font-label text-label-sm">2 kg Eggless</span>
+                  </div>
+                  <p class="text-body-sm text-on-surface-variant">Birthday Theme • Chocolate Truffle • Pickup Tomorrow 5 PM</p>
+                  <div class="flex items-center gap-2 pt-1">
+                    <button type="button" class="cake-approve-btn flex-1 rounded-full bg-secondary text-on-secondary py-1.5 font-label text-label-sm">Accept</button>
+                    <button type="button" class="cake-quote-btn flex-1 rounded-full bg-surface-container text-primary py-1.5 font-label text-label-sm">Send Quote</button>
+                  </div>
+                </article>
+
+                <article class="bg-surface-container-lowest text-on-surface rounded-lg p-3.5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-primary">Karan Verma</span>
+                    <span class="rounded-full bg-pastel-yellow text-on-surface px-2.5 py-0.5 font-label text-label-sm">1 kg</span>
+                  </div>
+                  <p class="text-body-sm text-on-surface-variant">Anniversary • Red Velvet • Pickup Friday 7 PM</p>
+                  <div class="flex items-center gap-2 pt-1">
+                    <button type="button" class="cake-approve-btn flex-1 rounded-full bg-secondary text-on-secondary py-1.5 font-label text-label-sm">Accept</button>
+                    <button type="button" class="cake-quote-btn flex-1 rounded-full bg-surface-container text-primary py-1.5 font-label text-label-sm">Send Quote</button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Quick Stock Availability -->
+            <section id="products-panel" aria-label="Quick stock availability" class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Daily Stock Status</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline shrink-0">Tap to toggle</span>
+              </div>
+
+              <div id="stock-list" class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaooUQuCCroYxi9dKigt1_U9_tsuzce8C1-cEKr56EPOmFhjEQ6VYuf43sKqKxORxiwBEXYndy24n_hsLB6lc_pKqbA2Y5NfvY6t4hrPmCsP_h6b5sUwBRyW6BSqpjop7Ox00fVO4_30xh4qJbqtIWcEXPRl62UoZ4ex_9_ETEtwzcFo-vYnqIrD-hsvaIiyB6zQke1_ofb87iBAO_W-tMQrhp0f--9aGeO1lT2K4WzT8kwBQPZOCDpCtI6ZnbTAxR" alt="Chocolate Truffle Cake" class="w-10 h-10 rounded-md object-cover shrink-0" data-stitch-original-src="94a810cee3a513b3===../../images/prod_chocolate_truffle.jpg">
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-primary truncate">Chocolate Truffle Cake</p>
+                      <p class="font-body text-body-sm text-outline tabular-nums">₹549</p>
+                    </div>
+                  </div>
+                  <button type="button" data-in-stock="true" class="stock-toggle-btn shrink-0 rounded-full bg-pastel-mint text-on-surface px-3 py-1 font-label text-label-sm">In Stock</button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQmq0-hLDR1eYr0gB3pJ-59K-Tm3yWrZK7xk_BTSFndpkzSjSrq44fkeVYnV_MJp0WDMGJdkooqAbNii83QQ8w4cZX24DJuNBx7yLUJIGIhVI8cxlMao9d57SKaOMN9wafjCz4rozs7TZj9cof1LNHX1D8GPIYwnOxL9hlmxSAw_apIE6zPH0chti2msDCa5BDH1hjXvqdTfLlOOlJVk0b0P3uLe7D9F1df-8-MkbGJ8DKWiwHfxcJ" alt="Fresh Veg Puff" class="w-10 h-10 rounded-md object-cover shrink-0" data-stitch-original-src="423d4375e1d295f0===../../images/prod_veg_puff.jpg">
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-primary truncate">Fresh Veg Puff</p>
+                      <p class="font-body text-body-sm text-outline tabular-nums">₹35</p>
+                    </div>
+                  </div>
+                  <button type="button" data-in-stock="true" class="stock-toggle-btn shrink-0 rounded-full bg-pastel-mint text-on-surface px-3 py-1 font-label text-label-sm">In Stock</button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtIwmEE6bZM6_5ZXMwFOEdv1zJoGp_Uof0OAvlFxjR8Mk25MPTW9i89AKhfF-ZZc8QizvCIHul2Cgwp6z5DaxsvnHPcK65BXbM30amg5RMx-x6gXhnq4yV29yvDnOrWJOCV-Z7bSPebLqR043zCeUqGecPUvjr4TXrQIg-xwkuOAL6YT8NKvqQb9_Sc8WMXAZWA6ZgzB2x_NQB-PXHNk0RVYVTuKQpZoGfm5cuIBljq1g38Gp2QY_I0Q" alt="Red Velvet Pastry" class="w-10 h-10 rounded-md object-cover shrink-0" data-stitch-original-src="816e27871f0a6773===../../images/prod_red_velvet.jpg">
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-primary truncate">Red Velvet Pastry</p>
+                      <p class="font-body text-body-sm text-outline tabular-nums">₹95</p>
+                    </div>
+                  </div>
+                  <button type="button" data-in-stock="false" class="stock-toggle-btn shrink-0 rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-label-sm">Low Stock</button>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-40 bg-deep-cocoa/60 lg:hidden flex">
+      <div class="w-64 bg-deep-cocoa text-on-primary p-5 flex flex-col justify-between min-h-screen">
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-secondary">Kanan Admin</span>
+            <button type="button" id="close-drawer-btn" aria-label="Close navigation" class="w-9 h-9 rounded-full bg-primary text-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-2">
+            <a href="#orders-panel" class="drawer-link rounded-full bg-secondary text-on-secondary px-4 py-2.5 font-label text-label-lg">Dashboard &amp; Orders</a>
+            <a href="#products-panel" class="drawer-link rounded-full text-secondary-container px-4 py-2.5 font-label text-label-lg">Stock Status</a>
+            <a href="#cakes-panel" class="drawer-link rounded-full text-secondary-container px-4 py-2.5 font-label text-label-lg">Custom Cakes</a>
+          </nav>
+        </div>
+        <a href="../kanan-bakery-homepage/KananBakeryHomepage.html" class="font-label text-label-md text-secondary">Back to Website</a>
+      </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="hidden fixed inset-0 z-40 bg-deep-cocoa/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="add-product-title">
+      <div class="w-full max-w-md bg-surface-container-lowest text-on-surface rounded-xl p-6 shadow-xl flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+          <h2 id="add-product-title" class="font-title text-title-lg text-primary">Add New Bakery Item</h2>
+          <button type="button" id="close-modal-btn" aria-label="Close modal" class="w-9 h-9 rounded-full bg-surface-container text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="add-product-form" class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-primary">Product Name</span>
+            <input id="new-prod-name" type="text" required placeholder="e.g. Pineapple Cream Cake" class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-primary">Price (₹)</span>
+            <input id="new-prod-price" type="number" required placeholder="450" class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 text-body-md text-on-surface">
+          </label>
+          <button type="submit" class="w-full rounded-full bg-deep-cocoa text-on-primary py-3 font-label text-label-lg hover:bg-primary transition-colors">
+            Save Product
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="admin-toast" class="hidden fixed bottom-6 right-6 z-50 rounded-full bg-deep-cocoa text-on-primary px-5 py-2.5 font-label text-label-md shadow-lg border border-secondary">
+      Updated!
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="dfbf9bd0e6685155===../../images/celebration_cake.jpg">
+    (function () {
+      const toast = document.getElementById('admin-toast');
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.add('hidden'), 2200);
+      }
+
+      // Sidebar tabs highlight & focus
+      const tabs = Array.from(document.querySelectorAll('.admin-tab'));
+      const heading = document.getElementById('page-heading');
+      const titles = {
+        overview: 'Bakery Overview',
+        orders: 'Live Order Queue',
+        products: 'Menu & Daily Stock',
+        cakes: 'Custom Cake Enquiries'
+      };
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-tab');
+          heading.textContent = titles[key] || 'Bakery Overview';
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('bg-secondary', active);
+            t.classList.toggle('text-on-secondary', active);
+            t.classList.toggle('shadow-sm', active);
+            t.classList.toggle('text-secondary-container', !active);
+          });
+        });
+      });
+
+      // Order status filter
+      const statusFilters = Array.from(document.querySelectorAll('.status-filter'));
+      const orders = Array.from(document.querySelectorAll('[data-order]'));
+      let currentStatus = 'All';
+      let searchVal = '';
+
+      function filterOrders() {
+        orders.forEach((row) => {
+          const st = row.getAttribute('data-status');
+          const txt = row.getAttribute('data-search');
+          const okSt = currentStatus === 'All' || st === currentStatus;
+          const okSearch = !searchVal || txt.includes(searchVal);
+          row.classList.toggle('hidden', !(okSt && okSearch));
+        });
+      }
+
+      statusFilters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentStatus = btn.getAttribute('data-status-filter');
+          statusFilters.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-deep-cocoa', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('bg-surface-container', !active);
+            b.classList.toggle('text-primary', !active);
+          });
+          filterOrders();
+        });
+      });
+
+      document.getElementById('admin-search').addEventListener('input', (e) => {
+        searchVal = e.target.value.trim().toLowerCase();
+        filterOrders();
+      });
+
+      // Advance order status
+      document.querySelectorAll('.advance-order-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('tr');
+          const badge = row.querySelector('.status-badge');
+          const cur = row.getAttribute('data-status');
+          if (cur === 'New') {
+            row.setAttribute('data-status', 'Baking');
+            badge.textContent = 'Baking';
+            badge.className = 'status-badge inline-flex rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-sm';
+            btn.textContent = 'Mark Ready';
+          } else if (cur === 'Baking') {
+            row.setAttribute('data-status', 'Ready');
+            badge.textContent = 'Ready';
+            badge.className = 'status-badge inline-flex rounded-full bg-pastel-mint text-on-surface px-3 py-1 font-label text-label-sm';
+            btn.textContent = 'Complete';
+          } else {
+            row.setAttribute('data-status', 'Delivered');
+            badge.textContent = 'Delivered';
+            badge.className = 'status-badge inline-flex rounded-full bg-surface-container text-outline px-3 py-1 font-label text-label-sm';
+            btn.textContent = 'Done';
+            btn.disabled = true;
+            btn.classList.add('opacity-60', 'cursor-default');
+          }
+          showToast('Order status updated!');
+        });
+      });
+
+      // Stock toggle
+      document.querySelectorAll('.stock-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const inStock = btn.getAttribute('data-in-stock') === 'true';
+          btn.setAttribute('data-in-stock', inStock ? 'false' : 'true');
+          if (inStock) {
+            btn.textContent = 'Low Stock';
+            btn.className = 'stock-toggle-btn shrink-0 rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-label-sm';
+          } else {
+            btn.textContent = 'In Stock';
+            btn.className = 'stock-toggle-btn shrink-0 rounded-full bg-pastel-mint text-on-surface px-3 py-1 font-label text-label-sm';
+          }
+          showToast('Stock status updated!');
+        });
+      });
+
+      // Custom cake buttons
+      document.querySelectorAll('.cake-approve-btn').forEach((btn) => {
+        btn.addEventListener('click', () => showToast('Custom cake order accepted!'));
+      });
+      document.querySelectorAll('.cake-quote-btn').forEach((btn) => {
+        btn.addEventListener('click', () => showToast('WhatsApp quote prepared (placeholder)!'));
+      });
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('mobile-sidebar-btn').addEventListener('click', () => drawer.classList.remove('hidden'));
+      document.getElementById('close-drawer-btn').addEventListener('click', () => drawer.classList.add('hidden'));
+      document.querySelectorAll('.drawer-link').forEach((l) => l.addEventListener('click', () => drawer.classList.add('hidden')));
+
+      // Add Product Modal
+      const modal = document.getElementById('add-product-modal');
+      document.getElementById('open-add-product-btn').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('close-modal-btn').addEventListener('click', () => modal.classList.add('hidden'));
+
+      document.getElementById('add-product-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('new-prod-name').value.trim();
+        const price = document.getElementById('new-prod-price').value.trim();
+        if (name && price) {
+          const stockList = document.getElementById('stock-list');
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant';
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDru-plfZd0pywaYDhN-t6VhxXu5V82iTeCztNeZJZFar2RFFORh36SxKj2zZ0mjQE0ovqrcgX46SchArqDBwmi8UeVYI8fF5KbomDl80pkxcvAsyRi26zz6xyw3hL2nPVmzadpjSs9CAoCP76On8YZfpD8Fhy3aa7jWaUm01IQEmlC1gcmv4JTNVO9sNfNR4nBBpxmDe00VCyCvohJzSZgA_RKVc5JJQLWsB3O640_U25sI1FdDexURasF" alt="${name}" class="w-10 h-10 rounded-md object-cover shrink-0">
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-primary truncate">${name}</p>
+                <p class="font-body text-body-sm text-outline tabular-nums">₹${price}</p>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-pastel-mint text-on-surface px-3 py-1 font-label text-label-sm">In Stock</span>
+          `;
+          stockList.prepend(row);
+        }
+        modal.classList.add('hidden');
+        e.target.reset();
+        showToast('New bakery item added!');
+      });
+    })();
+  </script>
+
+
+</body></html>

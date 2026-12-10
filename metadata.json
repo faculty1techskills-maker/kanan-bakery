@@ -1,0 +1,8 @@
+{
+  "name": "Kanan Bakery",
+  "description": "Freshly baked happiness every day in Bharuch, Gujarat — celebration cakes, pastries, cupcakes, butter cookies, fresh breads, and crispy puffs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
